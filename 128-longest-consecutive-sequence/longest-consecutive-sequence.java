@@ -1,23 +1,18 @@
 class Solution {
     public int longestConsecutive(int[] nums) {
-        HashMap<Integer,Boolean> map = new HashMap<>();
+        HashSet<Integer> set = new HashSet<>();
         for(int i : nums){
-            map.put(i,false);
-        }
-        for(int key : map.keySet()){
-            if(map.containsKey(key-1) == false){
-                map.put(key,true);
-            }
+            set.add(i);
         }
         int ans = 0;
-        for(int key : map.keySet()){
-            int max = 1;
-            if(map.get(key) == true){
-                while(map.containsKey(key+max) == true){
-                    max++;
+        for(int key : set){
+            if(!set.contains(key-1)){
+                int currentStreak = 1;
+                while(set.contains(key + currentStreak)){
+                    currentStreak++;
                 }
+                ans = Math.max(ans,currentStreak);
             }
-            ans = Math.max(max,ans);
         }
         return ans;
     }
