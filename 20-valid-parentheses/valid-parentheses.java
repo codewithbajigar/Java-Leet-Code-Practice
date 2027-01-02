@@ -4,21 +4,18 @@ class Solution {
         int i = 0;
         while(i < s.length() ){
             char ch = s.charAt(i);
-            if( ch== '(' || ch == '[' || ch == '{' ){
-                stack.push(ch);
+            if( ch== '('){
+                stack.push(')');
+            }
+            else if(ch == '{'){
+                stack.push('}');
+            }
+            else if(ch == '['){
+                stack.push(']');
             }
             else{
-                if(stack.isEmpty()){
+                if(stack.isEmpty() || stack.pop() != ch){
                     return false;
-                }
-                else{
-                    char top = stack.peek();
-                    if((ch == ')' && top == '(') || (ch == ']' && top == '[') || (ch == '}' && top == '{')){
-                        stack.pop();
-                    }
-                    else{
-                        return false;
-                    }
                 }
             }
             i++;
